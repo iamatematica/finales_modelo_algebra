@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finales Modelo — Álgebra (71) · CBC · UBA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2244;
+  --blue: #1d6fcc;
+  --blue2: #2d82e6;
+  --teal: #0ea5e9;
+  --sky: #38bdf8;
+  --bg: #eef6ff;
+  --bg2: #f8fbff;
+  --white: #ffffff;
+  --g50: #f8fafc;
+  --g100: #f1f5f9;
+  --g200: #e2e8f0;
+  --g300: #cbd5e1;
+  --g500: #64748b;
+  --g600: #475569;
+  --g700: #334155;
+  --g800: #1e293b;
+  --ok: #059669;
+  --ok-bg: #d1fae5;
+  --warn: #d97706;
+  --lab-terra: #b57d4c;
+  --lab-blue: #415a8e;
+  --lab-dark: #20201c;
+  --lab-cream: #faf8f1;
+  --lab-gray: #6579a1;
+  --r: 12px;
+  --rl: 16px;
+  --rxl: 24px;
+  --sh: 0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -1px rgba(0,0,0,.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--g800);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; line-height: 1.25; color: var(--navy); }
+h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+h3 { font-size: 1.1rem; }
+p { margin-bottom: .7em; }
+strong { color: var(--navy); }
+sup, sub { font-size: .75em; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.topbar {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+  color: #e0f2fe;
+  padding: 14px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-inspt {
+  font-size: 12px;
+  color: #7dd3fc;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+.brand-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: 700;
+}
+.brand-sub {
+  font-size: 12px;
+  color: #bfdbfe;
+}
+.lab-logo {
+  background: var(--lab-cream);
+  padding: 8px 18px 7px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.lab-name {
+  display: flex;
+  align-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.lab-name .bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--lab-terra); flex-shrink: 0; margin-right: 7px; }
+.lab-name .lab { color: var(--lab-dark); }
+.lab-name .best { color: var(--lab-terra); }
+.lab-name .ia { color: var(--lab-blue); }
+.lab-sub {
+  color: var(--lab-gray);
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 1px;
+  padding-left: 15px;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+.intro {
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+  padding: 32px 0 20px;
+  text-align: center;
+}
+.intro-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.intro-badge {
+  display: inline-block;
+  background: rgba(29,111,204,.1);
+  color: var(--blue);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.intro-desc {
+  color: var(--g600);
+  font-size: 15px;
+  max-width: 620px;
+  margin: 12px auto 0;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--g200);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 4px rgba(0,0,0,.03);
+}
+.tabs-nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 14px 22px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--g500);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tab-btn:hover { color: var(--blue); }
+.tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--blue);
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+.tab-content { display: none; animation: fadeIn .3s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tema-intro {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+  color: white;
+  border-radius: var(--rxl);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.tema-intro::before {
+  content: 'laboratoriobest-IA';
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  font-size: 90px;
+  font-weight: 900;
+  color: rgba(255,255,255,.04);
+  font-family: 'Fraunces', serif;
+  letter-spacing: -3px;
+  pointer-events: none;
+}
+.tema-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.tema-title { color: white; font-size: 1.8rem; }
+.tema-hint {
+  color: #bfdbfe;
+  font-size: 13px;
+  font-weight: 500;
+}
+.tema-desc {
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   EJERCICIO
+   ============================================================ */
+.ejercicio {
+  background: var(--white);
+  border-radius: var(--rl);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--sh);
+  border: 1px solid var(--g200);
+  position: relative;
+  overflow: hidden;
+}
+/* Marca de agua Laboratorios best-IA */
+.ejercicio::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at center, rgba(249,115,22,0.06) 0%, rgba(2,132,199,0.04) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.ejercicio > * { position: relative; z-index: 1; }
+.ej-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ej-badge {
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  color: white;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.ej-lab {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+.ej-lab .bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--lab-terra); margin-right: 5px; }
+.ej-lab .lab { color: var(--lab-dark); opacity: .75; }
+.ej-lab .best { color: var(--lab-terra); }
+.ej-lab .ia { color: var(--lab-blue); }
+.ej-enunciado {
+  background: var(--g50);
+  border-left: 4px solid var(--blue);
+  padding: 14px 18px;
+  border-radius: 0 var(--r) var(--r) 0;
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: var(--g700);
+}
+.graph-mini {
+  margin: 0 0 20px;
+  padding: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--g200);
+  border-radius: var(--r);
+  text-align: center;
+}
+
+/* ============================================================
+   COLORES POR EJERCICIO
+   ============================================================ */
+.ejercicio[data-ej="1"] { --ej: #1d6fcc; --ej-soft: #eff6ff; --ej-border: #bfdbfe; }
+.ejercicio[data-ej="2"] { --ej: #0d9488; --ej-soft: #f0fdfa; --ej-border: #99f6e4; }
+.ejercicio[data-ej="3"] { --ej: #7c3aed; --ej-soft: #f5f3ff; --ej-border: #ddd6fe; }
+.ejercicio[data-ej="4"] { --ej: #d97706; --ej-soft: #fffbeb; --ej-border: #fde68a; }
+.ejercicio[data-ej="5"] { --ej: #059669; --ej-soft: #ecfdf5; --ej-border: #a7f3d0; }
+.ejercicio { border-top: 4px solid var(--ej, var(--blue)); }
+.ejercicio .ej-badge { background: var(--ej, var(--blue)); }
+.ejercicio .ej-enunciado { border-left-color: var(--ej, var(--blue)); background: var(--ej-soft, var(--g50)); }
+.ejercicio .calc-final {
+  background: var(--ej-soft, #eff6ff);
+  border-left-color: var(--ej, var(--blue));
+  border: 1px solid var(--ej-border, #bfdbfe);
+  border-left: 4px solid var(--ej, var(--blue));
+}
+
+/* ============================================================
+   PASOS (ACORDEÓN)
+   ============================================================ */
+.step {
+  margin-bottom: 12px;
+  background: var(--white);
+  border-radius: var(--r);
+  border: 1px solid var(--g200);
+  border-left: 4px solid var(--ej, var(--blue));
+  overflow: hidden;
+  scroll-margin-top: 70px;
+}
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--g50);
+  transition: background .15s;
+}
+.step-header:hover { background: var(--ej-soft, #eff6ff); }
+.step.open .step-header { background: var(--ej-soft, #eff6ff); }
+.step-num {
+  background: var(--ej, var(--blue));
+  color: white;
+  padding: 3px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.02rem;
+  color: var(--navy);
+  font-weight: 600;
+  flex: 1;
+}
+.chev {
+  color: var(--ej, var(--blue));
+  font-size: 15px;
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+.step.open .chev { transform: rotate(180deg); }
+.step-body {
+  display: none;
+  font-size: 14.5px;
+  color: var(--g700);
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--g100);
+}
+.step.open .step-body { display: block; }
+.step-body ul {
+  padding-left: 24px;
+  margin: 8px 0;
+}
+.step-body li { margin-bottom: 4px; }
+.math {
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  color: var(--navy);
+  background: rgba(29,111,204,.05);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+.calc {
+  background: var(--white);
+  border: 1px solid var(--g200);
+  border-left: 3px solid var(--teal);
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--navy);
+  border-radius: 0 8px 8px 0;
+}
+.calc.small { font-size: 13px; }
+.calc-final {
+  background: linear-gradient(90deg, #eff6ff, #dbeafe);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy);
+  border-radius: 0 8px 8px 0;
+}
+.prop {
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.ans-box {
+  background: linear-gradient(135deg, var(--ok-bg) 0%, #ecfdf5 100%);
+  border: 2px solid #6ee7b7;
+  border-radius: var(--r);
+  margin-top: 20px;
+  overflow: hidden;
+  scroll-margin-top: 70px;
+}
+.ans-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.ans-header .chev { color: var(--ok); }
+.ans-box.open .ans-header .chev { transform: rotate(180deg); }
+.ans-label {
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ans-content {
+  display: none;
+  color: #065f46;
+  font-size: 15px;
+  padding: 0 20px 16px;
+}
+.ans-box.open .ans-content { display: block; }
+.ans-content > div { margin-bottom: 4px; }
+.ans-content .math { color: #065f46; background: rgba(5,150,105,.08); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 0 24px;
+  margin-top: 40px;
+}
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+.footer-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #e0f2fe;
+  margin-bottom: 16px;
+}
+.footer-profs {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.footer-lab {
+  display: inline-block;
+  background: var(--lab-cream);
+  padding: 10px 22px 9px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.footer-lab .lab-name {
+  display: flex;
+  align-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.footer-lab .bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--lab-terra); flex-shrink: 0; margin-right: 7px; }
+.footer-lab .lab { color: var(--lab-dark); }
+.footer-lab .best { color: var(--lab-terra); }
+.footer-lab .ia { color: var(--lab-blue); }
+.footer-lab .lab-sub {
+  color: var(--lab-gray);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 1px;
+  padding-left: 15px;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .topbar-inner { justify-content: center; text-align: center; }
+  .ejercicio { padding: 18px 16px; }
+  .step { padding: 12px 14px; }
+  .tema-intro { padding: 18px 20px; }
+  .tema-title { font-size: 1.4rem; }
+  .tab-btn { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ==== extensiones: matrices, tablas símplex y opciones ==== */
+.mtx { display:inline-block; vertical-align:middle; margin:0 3px; }
+.mtx table { display:inline-table; border-collapse:collapse;
+  border-left:1.6px solid #334155; border-right:1.6px solid #334155;
+  border-radius:8px; }
+.mtx td { padding:2px 9px; text-align:center;
+  font-family:'Cambria Math','Times New Roman',serif; font-style:italic;
+  font-size:15px; color:var(--navy); }
+.sx-wrap { overflow-x:auto; margin:12px 0; }
+.sx { border-collapse:collapse; margin:0 auto; background:var(--white);
+  border:1.5px solid #94a3b8; }
+.sx td { border:1px solid #cbd5e1; padding:5px 14px; text-align:center;
+  font-family:'Cambria Math','Times New Roman',serif; font-style:italic;
+  font-size:15px; color:var(--navy); min-width:34px; }
+.sx .sx-bottom td { border-top:2px solid #64748b; background:var(--g50); font-weight:600; }
+.opciones { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:8px; margin-top:12px; }
+.opcion { background:var(--white); border:1px solid var(--g200); border-radius:10px;
+  padding:8px 12px; font-size:14.5px; color:var(--g700);
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.opcion .op-letra { font-weight:800; color:var(--ej,var(--blue)); flex-shrink:0; }
+@media (max-width:640px){ .opciones{ grid-template-columns:1fr; } }
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div>
+        <div class="brand-inspt">CBC &nbsp;·&nbsp; UBA &nbsp;·&nbsp; CÁTEDRA 71</div>
+        <div class="brand-title">Finales Modelo · Álgebra</div>
+        <div class="brand-sub">Álgebra Cs. Ec. (71) &nbsp;·&nbsp; Prof. Ariel Cardozo &nbsp;·&nbsp; Prof. Pablo Mosquera</div>
+      </div>
+    </div>
+    <div class="lab-logo">
+      <div class="lab-name"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></div>
+      <div class="lab-sub">Prof. Ariel L. Cardozo Delgado</div>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-inner">
+    <div class="intro-badge">📗 Álgebra Cs. Ec. (71) · CBC · UBA</div>
+    <h1>Tres finales modelo · Resueltos paso a paso</h1>
+    <p class="intro-desc">Tres finales de práctica con la estructura y la dificultad de los finales presenciales de la cátedra: 20 ítems de opción múltiple cada uno. Cada ítem trae su resolución en pasos desplegables y la respuesta al final, para que puedas autoevaluarte antes de mirar.</p>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="final1">Final Modelo 1</button><button class="tab-btn" data-tab="final2">Final Modelo 2</button><button class="tab-btn" data-tab="final3">Final Modelo 3</button>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<main id="main-content">
+  <section class="tab-content active" data-tab="final1">
+<div class="tema-intro">
+  <div class="tema-title-row">
+    <h2 class="tema-title">Final Modelo 1</h2>
+    <span class="tema-hint">20 ítems · opción múltiple · una sola correcta</span>
+  </div>
+  <p class="tema-desc">Estructura de los finales de la cátedra: ítems 1 a 10 de álgebra lineal y 11 a 20 de aplicaciones
+  (Leontief y programación lineal). <b>Regla de aprobación:</b> al menos 8 respuestas correctas y más correctas que incorrectas.
+  Intentá cada ítem antes de abrir los pasos y la respuesta.</p>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 1 · Recta por pendiente y punto</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una ecuación de la recta de pendiente <span class="math">−3</span> que pasa por el punto (1 ; 2) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> x + 3y = 7</div><div class="opcion"><span class="op-letra">b)</span> 3x + y = 5</div><div class="opcion"><span class="op-letra">c)</span> 3x − y = 1</div><div class="opcion"><span class="op-letra">d)</span> x − 3y = −5</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Plantear la ecuación punto–pendiente</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">y − y₀ = m·(x − x₀)</div><p>Con <span class="math">m = −3</span> y (1 ; 2):</p><div class="calc">y − 2 = −3·(x − 1)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Pasar a la forma implícita</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">y − 2 = −3x + 3&nbsp;&nbsp;⇒&nbsp;&nbsp;3x + y = 5</div><div class="calc-final">3x + y = 5</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El punto (1 ; 2) debe satisfacer la ecuación: <span class="math">3·1 + 2 = 5</span> ✓. Y despejando, <span class="math">y = −3x + 5</span> tiene pendiente <span class="math">−3</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p><span class="math">3x + y = 5</span>. Error frecuente: confundir el signo de la pendiente al despejar (elegir <span class="math">3x − y = 1</span>).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 2 · Pertenencia de puntos a una recta</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean la recta L: X = α·(1 ; −2) + (4 ; −3) y los puntos P = (2 ; 1) y Q = (0 ; 4). Entonces:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> P∈L y Q∈L</div><div class="opcion"><span class="op-letra">b)</span> P∉L y Q∈L</div><div class="opcion"><span class="op-letra">c)</span> P∈L y Q∉L</div><div class="opcion"><span class="op-letra">d)</span> P∉L y Q∉L</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Qué significa pertenecer a la recta</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Un punto pertenece a L si existe <b>un mismo</b> α que verifica las dos coordenadas de <span class="math">X = (4 + α ; −3 − 2α)</span>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Probar con P</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">4 + α = 2 ⇒ α = −2</div><div class="calc">−3 − 2·(−2) = −3 + 4 = 1 ✓</div><div class="calc-final">Con α = −2 se obtienen ambas coordenadas ⇒ P ∈ L</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Probar con Q</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">4 + α = 0 ⇒ α = −4</div><div class="calc">−3 − 2·(−4) = −3 + 8 = 5 ≠ 4 ✗</div><div class="calc-final">No existe α común ⇒ Q ∉ L</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>P ∈ L y Q ∉ L. Error frecuente: verificar una sola coordenada y concluir pertenencia.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 3 · Intersección recta–plano</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La intersección del plano Π: <span class="math">2x − y + z = 0</span> y la recta L: X = α·(1 ; 1 ; −1) + (2 ; 0 ; 1) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(2 ; 0 ; 1)}</div><div class="opcion"><span class="op-letra">b)</span> vacía</div><div class="opcion"><span class="op-letra">c)</span> {(1 ; 1 ; −1)}</div><div class="opcion"><span class="op-letra">d)</span> en infinitos puntos (toda L)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Parametrizar y reemplazar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El punto genérico de L es <span class="math">(2 + α ; α ; 1 − α)</span>. Se reemplaza en la ecuación del plano:</p><div class="calc">2·(2 + α) − α + (1 − α) = 4 + 2α − α + 1 − α = 5</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Interpretar el resultado</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Queda <span class="math">5 = 0</span>, que es falso <b>para todo α</b>: ningún punto de L satisface la ecuación de Π.</p><div class="prop">Si al sustituir desaparece α y queda una igualdad falsa ⇒ la recta es paralela al plano (intersección vacía). Si queda una identidad verdadera ⇒ la recta está contenida en el plano.</div><div class="calc-final">L ∩ Π = ∅</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificación geométrica</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El vector director (1 ; 1 ; −1) es perpendicular al normal del plano (2 ; −1 ; 1): <span class="math">1·2 + 1·(−1) + (−1)·1 = 0</span> ⇒ L es paralela a Π, y el punto (2 ; 0 ; 1) no pertenece a Π (<span class="math">2·2 − 0 + 1 = 5 ≠ 0</span>).</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>La intersección es vacía: la recta es paralela al plano y no está contenida en él.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 4 · Sistema con parámetro (solución única)</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los k para los cuales el sistema</p><div class="calc">x + y + z = 1&nbsp;&nbsp;;&nbsp;&nbsp;2y + z = 0&nbsp;&nbsp;;&nbsp;&nbsp;x + 3y + kz = 2</div><p>tiene <b>solución única</b> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> ℝ</div><div class="opcion"><span class="op-letra">b)</span> {2}</div><div class="opcion"><span class="op-letra">c)</span> ℝ − {2}</div><div class="opcion"><span class="op-letra">d)</span> ∅</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Criterio</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Un sistema n×n tiene solución única ⟺ el determinante de la matriz de coeficientes es distinto de 0.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Calcular el determinante</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Desarrollando por la primera columna de <span class="mtx"><table><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>2</td><td>1</td></tr><tr><td>1</td><td>3</td><td>k</td></tr></tbody></table></span>:</p><div class="calc">det = 1·(2k − 3) − 0 + 1·(1 − 2) = 2k − 3 − 1 = 2k − 4</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Resolver la condición</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">2k − 4 ≠ 0&nbsp;&nbsp;⇒&nbsp;&nbsp;k ≠ 2</div><div class="calc-final">k ∈ ℝ − {2}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p><span class="math">ℝ − {2}</span>. Cuidado con la lectura: el conjunto pedido es el de los k con solución <b>única</b>; el <span class="math">{2}</span> respondería la pregunta contraria.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 5 · Conjunto solución de un SCI</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto solución del sistema de matriz ampliada</p><div style="text-align:center;margin:8px 0"><span class="mtx"><table><tbody><tr><td>1</td><td>0</td><td>−1</td><td style="border-left:1.5px solid #64748b;">2</td></tr><tr><td>0</td><td>1</td><td>2</td><td style="border-left:1.5px solid #64748b;">1</td></tr><tr><td>1</td><td>1</td><td>1</td><td style="border-left:1.5px solid #64748b;">3</td></tr></tbody></table></span></div><p>es igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(2 ; 1 ; 0)}</div><div class="opcion"><span class="op-letra">b)</span> {α·(1 ; −2 ; 1) / α ∈ ℝ}</div><div class="opcion"><span class="op-letra">c)</span> {(2 ; 1 ; 0) + α·(1 ; −2 ; 1) / α ∈ ℝ}</div><div class="opcion"><span class="op-letra">d)</span> {α·(2 ; 1 ; 0) + β·(1 ; −2 ; 1) / α, β ∈ ℝ}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Triangular</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>F₃ → F₃ − F₁ − F₂:</p><div class="calc">(1 , 1 , 1 | 3) − (1 , 0 , −1 | 2) − (0 , 1 , 2 | 1) = (0 , 0 , 0 | 0)</div><p>La tercera fila es combinación de las otras dos: sistema <b>compatible indeterminado</b> (rango 2, 3 incógnitas ⇒ 1 parámetro).</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Despejar en función de z</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x − z = 2 ⇒ x = 2 + z</div><div class="calc">y + 2z = 1 ⇒ y = 1 − 2z</div><p>Tomando z = α:</p><div class="calc-final">(x ; y ; z) = (2 ; 1 ; 0) + α·(1 ; −2 ; 1), α ∈ ℝ</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>La solución particular (2 ; 1 ; 0) satisface las tres ecuaciones, y el vector dirección (1 ; −2 ; 1) satisface el sistema <b>homogéneo</b> asociado: <span class="math">1 − 1 = 0</span>, <span class="math">−2 + 2 = 0</span>, <span class="math">1 − 2 + 1 = 0</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>La solución es la recta <span class="math">{(2 ; 1 ; 0) + α·(1 ; −2 ; 1) / α ∈ ℝ}</span>. Error frecuente: poner α también en la solución particular (opción d), que describe un plano por el origen, no la recta solución.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 6 · Sistema 2×2 incompatible según k</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El sistema <span class="math">x − 2y = 4 ; 3x + ky = 5</span> es <b>incompatible</b> para k igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {6}</div><div class="opcion"><span class="op-letra">b)</span> ℝ − {−6}</div><div class="opcion"><span class="op-letra">c)</span> ∅</div><div class="opcion"><span class="op-letra">d)</span> {−6}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Condición necesaria</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Un sistema 2×2 puede ser incompatible sólo si el determinante de coeficientes es 0 (rectas paralelas o coincidentes).</div><div class="calc">det  = 1·k − (−2)·3 = k + 6 = 0 ⇒ k = −6</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Ver si con k = −6 es incompatible o indeterminado</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Con k = −6 la segunda ecuación es <span class="math">3x − 6y = 5</span>. Multiplicando la primera por 3: <span class="math">3x − 6y = 12</span>.</p><div class="calc">3x − 6y = 12 y 3x − 6y = 5 ⇒ 12 = 5, absurdo</div><div class="calc-final">k = −6 ⇒ sistema incompatible (rectas paralelas no coincidentes)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: d)</strong></div><p><span class="math">{−6}</span>. Si los términos independientes también hubieran quedado proporcionales, el sistema sería compatible indeterminado, no incompatible: siempre hay que chequear el lado derecho.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 7 · Dimensión de un subespacio generado</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sea S = ⟨(1 ; 0 ; 2) ; (2 ; 1 ; 0) ; (3 ; 1 ; 2) ; (1 ; 1 ; −2)⟩. La dimensión de S es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 1</div><div class="opcion"><span class="op-letra">b)</span> 2</div><div class="opcion"><span class="op-letra">c)</span> 3</div><div class="opcion"><span class="op-letra">d)</span> 4</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Qué hay que calcular</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">dim S = cantidad de vectores linealmente independientes del sistema generador = rango de la matriz que los tiene por filas.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Buscar relaciones</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(3 ; 1 ; 2) = (1 ; 0 ; 2) + (2 ; 1 ; 0)</div><div class="calc">(1 ; 1 ; −2) = (2 ; 1 ; 0) − (1 ; 0 ; 2)</div><p>El tercero y el cuarto son combinaciones lineales de los dos primeros.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar que los dos primeros son LI</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>(1 ; 0 ; 2) y (2 ; 1 ; 0) no son múltiplos entre sí ⇒ son LI.</p><div class="calc-final">dim S = 2</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>dim S = 2. Que haya 4 generadores no dice nada sobre la dimensión: hay que quedarse con los independientes.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 8 · Base de un subespacio dado por una ecuación</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una base de S = {x ∈ ℝ³ : <span class="math">x₁ + 2x₂ − x₃ = 0</span>} es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(1 ; 0 ; 1) ; (0 ; 1 ; 2)}</div><div class="opcion"><span class="op-letra">b)</span> {(1 ; 0 ; 1)}</div><div class="opcion"><span class="op-letra">c)</span> {(1 ; 0 ; 1) ; (0 ; 1 ; 2) ; (1 ; 1 ; 3)}</div><div class="opcion"><span class="op-letra">d)</span> {(1 ; 2 ; −1) ; (0 ; 1 ; 2)}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Cuántos vectores debe tener la base</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Una ecuación lineal (independiente) en ℝ³ ⇒ dim S = 3 − 1 = 2 ⇒ toda base tiene exactamente 2 vectores.</div><p>Esto descarta las opciones con 1 o con 3 vectores.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Parametrizar S</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x₃ = x₁ + 2x₂ ⇒ (x₁ ; x₂ ; x₁ + 2x₂) = x₁·(1 ; 0 ; 1) + x₂·(0 ; 1 ; 2)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Chequear la opción restante</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Ambos vectores satisfacen la ecuación: <span class="math">1 + 0 − 1 = 0</span> ✓ y <span class="math">0 + 2 − 2 = 0</span> ✓, y no son múltiplos ⇒ son LI.</p><p>En cambio (1 ; 2 ; −1) da <span class="math">1 + 4 + 1 = 6 ≠ 0</span>: no pertenece a S (descarta la opción d).</p><div class="calc-final">Base de S: {(1 ; 0 ; 1) ; (0 ; 1 ; 2)}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>El método rápido en un multiple choice: contar la dimensión y después verificar que cada vector <b>pertenezca</b> a S y que sean LI.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 9 · Determinante de la inversa</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si A = <span class="mtx"><table><tbody><tr><td>3</td><td>1</td></tr><tr><td>a</td><td>2</td></tr></tbody></table></span> y det(A⁻¹) = <span class="math">1/4</span>, entonces:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> a = −2</div><div class="opcion"><span class="op-letra">b)</span> a = 2</div><div class="opcion"><span class="op-letra">c)</span> a = 10</div><div class="opcion"><span class="op-letra">d)</span> a = 1/4</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Propiedad clave</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">det(A⁻¹) = 1 / det(A)</div><div class="calc">det(A⁻¹) = 1/4 ⇒ det(A) = 4</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Plantear y resolver</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(A) = 3·2 − 1·a = 6 − a = 4 ⇒ a = 2</div><div class="calc-final">a = 2</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>a = 2. Error frecuente: igualar directamente <span class="math">6 − a = 1/4</span> olvidando que el dato es el determinante de la <b>inversa</b>.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 10 · Elemento de un producto de matrices</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean A = <span class="mtx"><table><tbody><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>1</td><td>−1</td><td>3</td></tr></tbody></table></span>, B = <span class="mtx"><table><tbody><tr><td>1</td><td>2</td></tr><tr><td>0</td><td>1</td></tr><tr><td>−2</td><td>0</td></tr></tbody></table></span> y C = A·B. Entonces <span class="math">c₂₁</span> =</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> −5</div><div class="opcion"><span class="op-letra">b)</span> 5</div><div class="opcion"><span class="op-letra">c)</span> 2</div><div class="opcion"><span class="op-letra">d)</span> −1</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Qué elemento se pide</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">cᵢⱼ = (fila i de A) · (columna j de B). No hace falta calcular todo el producto.</div><p><span class="math">c₂₁</span> = fila 2 de A por columna 1 de B.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Calcular</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">c₂₁ = 1·1 + (−1)·0 + 3·(−2) = 1 + 0 − 6 = −5</div><div class="calc-final">c₂₁ = −5</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p><span class="math">c₂₁ = −5</span>. El error típico es tomar fila 1 – columna 2 (índices al revés): eso daría <span class="math">c₁₂</span>.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 11 · Invertibilidad según un parámetro</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los a ∈ ℝ para los cuales B = <span class="mtx"><table><tbody><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>0</td><td>a</td><td>1</td></tr><tr><td>1</td><td>3</td><td>1</td></tr></tbody></table></span> es inversible es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {1}</div><div class="opcion"><span class="op-letra">b)</span> ℝ − {1}</div><div class="opcion"><span class="op-letra">c)</span> ℝ − {−1}</div><div class="opcion"><span class="op-letra">d)</span> ℝ</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Criterio</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">B es inversible ⟺ det(B) ≠ 0.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Calcular el determinante (desarrollo por la primera fila)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(B) = 1·(a·1 − 1·3) − 2·(0·1 − 1·1) + 0 = (a − 3) + 2 = a − 1</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Condición</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">a − 1 ≠ 0 ⇒ a ≠ 1</div><div class="calc-final">a ∈ ℝ − {1}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p><span class="math">ℝ − {1}</span>. Leer con cuidado si el ítem pide dónde <b>es</b> inversible (complemento) o dónde <b>no lo es</b> (el conjunto {1}).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 12 · Ecuación matricial</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si A = <span class="mtx"><table><tbody><tr><td>4</td><td>7</td></tr><tr><td>−1</td><td>6</td></tr></tbody></table></span>, B = <span class="mtx"><table><tbody><tr><td>2</td><td>1</td></tr><tr><td>3</td><td>0</td></tr></tbody></table></span> y C = <span class="mtx"><table><tbody><tr><td>1</td><td>a</td></tr><tr><td>−2</td><td>3</td></tr></tbody></table></span>, entonces A = B + 2C para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> ningún a</div><div class="opcion"><span class="op-letra">b)</span> a = 3</div><div class="opcion"><span class="op-letra">c)</span> a = −3</div><div class="opcion"><span class="op-letra">d)</span> cualquier a</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Calcular B + 2C</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">B + 2C = </div><div style="text-align:center"><span class="mtx"><table><tbody><tr><td>2+2</td><td>1+2a</td></tr><tr><td>3−4</td><td>0+6</td></tr></tbody></table></span> = <span class="mtx"><table><tbody><tr><td>4</td><td>1+2a</td></tr><tr><td>−1</td><td>6</td></tr></tbody></table></span></div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Igualar elemento a elemento</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Tres posiciones ya coinciden con A. La restante exige:</p><div class="calc">1 + 2a = 7 ⇒ a = 3</div><div class="calc-final">a = 3</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Con a = 3: B + 2C = <span class="mtx"><table><tbody><tr><td>4</td><td>7</td></tr><tr><td>−1</td><td>6</td></tr></tbody></table></span> = A ✓. Si alguna otra posición no coincidiera para ese a, la respuesta sería «ningún a».</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>a = 3. La igualdad de matrices exige que coincidan <b>todas</b> las posiciones, no sólo la que contiene la incógnita.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 13 · Leontief: demanda externa desde la producción</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En una economía de dos rubros interdependientes, para producir $1 del rubro I se requieren $0,30 de I y $0,20 de II; para producir $1 del rubro II se requieren $0,40 de I y $0,50 de II. La demanda externa que se satisface con una producción de (200 ; 300) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> (20 ; 110)</div><div class="opcion"><span class="op-letra">b)</span> (180 ; 190)</div><div class="opcion"><span class="op-letra">c)</span> (110 ; 20)</div><div class="opcion"><span class="op-letra">d)</span> (380 ; 490)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Armar la matriz de tecnología (por columnas)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">La columna j de C indica cuánto de cada rubro se consume para producir $1 del rubro j.</div><div style="text-align:center">C = <span class="mtx"><table><tbody><tr><td>0,3</td><td>0,4</td></tr><tr><td>0,2</td><td>0,5</td></tr></tbody></table></span></div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Plantear el modelo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">x = C·x + d&nbsp;&nbsp;⇒&nbsp;&nbsp;d = x − C·x</div><div class="calc">C·x = (0,3·200 + 0,4·300 ; 0,2·200 + 0,5·300) = (60 + 120 ; 40 + 150) = (180 ; 190)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Calcular la demanda</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">d = (200 ; 300) − (180 ; 190) = (20 ; 110)</div><div class="calc-final">d = (20 ; 110)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>d = (20 ; 110). El distractor (180 ; 190) es el consumo interno C·x: el error clásico es olvidar restarlo de la producción.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 14 · Productividad de dos economías</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si C_A = <span class="mtx"><table><tbody><tr><td>0,2</td><td>0,3</td></tr><tr><td>0,5</td><td>0,4</td></tr></tbody></table></span> y C_B = <span class="mtx"><table><tbody><tr><td>0,6</td><td>0,5</td></tr><tr><td>0,5</td><td>0,7</td></tr></tbody></table></span> son las matrices de tecnología de dos economías A y B, entonces:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> A y B son productivas</div><div class="opcion"><span class="op-letra">b)</span> B es productiva y A no lo es</div><div class="opcion"><span class="op-letra">c)</span> A es productiva y B no lo es</div><div class="opcion"><span class="op-letra">d)</span> Ni A ni B son productivas</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Criterio práctico (suma de columnas)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Si todas las sumas de columnas de C son menores que 1, la economía es productiva (cada rubro consume menos de $1 para producir $1).</div><div class="calc">A: columnas 0,2 + 0,5 = 0,7 < 1 y 0,3 + 0,4 = 0,7 < 1 ⇒ A es productiva</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Analizar B</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">B: columnas 0,6 + 0,5 = 1,1 > 1 y 0,5 + 0,7 = 1,2 > 1</div><p>Producir $1 de cada rubro consume más de $1 de insumos. Confirmación con el determinante de I − C:</p><div class="calc">det(I − C_B) = det  (0,4)(0,3) − (−0,5)(−0,5) = 0,12 − 0,25 = −0,13 < 0</div><div class="calc-final">B no es productiva</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Conclusión</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>A es productiva y B no lo es. (Formalmente: A es productiva porque (I − C_A)⁻¹ existe y tiene todas sus entradas no negativas.)</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>A es productiva y B no lo es.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 15 · Puntos esquina de una región</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean la región R: <span class="math">0 ≤ x ≤ 4 ; 0 ≤ y ≤ 3 ; y ≤ x</span> y los puntos O = (0 ; 0); A = (4 ; 0); B = (4 ; 3); C = (3 ; 3) y D = (0 ; 3). Los puntos esquina de R son:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> O, A, B y C</div><div class="opcion"><span class="op-letra">b)</span> O, A y B</div><div class="opcion"><span class="op-letra">c)</span> A, B, C y D</div><div class="opcion"><span class="op-letra">d)</span> O, B, C y D</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Bordes que actúan</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Las restricciones son: <span class="math">x ≥ 0</span>, <span class="math">x ≤ 4</span>, <span class="math">y ≥ 0</span>, <span class="math">y ≤ 3</span> y <span class="math">y ≤ x</span>. Los vértices surgen de intersecar de a pares los bordes activos.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Calcular las intersecciones factibles</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">y = 0 con x = 0: (0 ; 0) ✓ (cumple y ≤ x)</div><div class="calc">y = 0 con x = 4: (4 ; 0) ✓</div><div class="calc">x = 4 con y = 3: (4 ; 3) ✓ (3 ≤ 4)</div><div class="calc">y = 3 con y = x: (3 ; 3) ✓</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Descartar D</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>D = (0 ; 3) no cumple <span class="math">y ≤ x</span> (<span class="math">3 > 0</span>): está fuera de R.</p><div class="calc-final">Puntos esquina: O(0 ; 0), A(4 ; 0), B(4 ; 3), C(3 ; 3)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>O, A, B y C. Siempre verificar que cada intersección de bordes cumpla <b>todas</b> las demás restricciones.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 16 · Lectura de una tabla símplex óptima</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Esta es una tabla símplex de un problema estándar de maximización (variables x₁, x₂, x₃ y dos variables de holgura):</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">0</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">−1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">3</td></tr><tr class=""><td style="">0</td><td style="">1</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">5</td></tr><tr class="sx-bottom"><td style="">0</td><td style="">0</td><td style="">4</td><td style="border-left:1.5px solid #94a3b8">2</td><td style="">3</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 31</td></tr></tbody></table></div><p>El máximo de f es M y se alcanza en P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> M = 31 y P = (3 ; 5)</div><div class="opcion"><span class="op-letra">b)</span> M = 31 y P = (3 ; 5 ; 0)</div><div class="opcion"><span class="op-letra">c)</span> M = 8 y P = (0 ; 0 ; 3)</div><div class="opcion"><span class="op-letra">d)</span> M = 31 y P = (5 ; 3 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Reconocer que la tabla es óptima</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">La tabla es óptima cuando la fila inferior no tiene coeficientes negativos.</div><p>Fila inferior: 0, 0, 4, 2, 3 ≥ 0 ⇒ óptima. El valor máximo se lee del casillero <span class="math">f − 31</span>: <span class="math">M = 31</span>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Identificar las variables básicas</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>x₁ y x₂ tienen columnas canónicas (un 1 y el resto 0): son básicas. Sus valores son los términos independientes de sus filas:</p><div class="calc">x₁ = 3 (fila 1), x₂ = 5 (fila 2)</div><p>x₃ no es básica ⇒ x₃ = 0.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Armar el punto</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc-final">M = 31 en P = (3 ; 5 ; 0)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>M = 31, P = (3 ; 5 ; 0). El punto debe tener <b>las tres</b> coordenadas de decisión: omitir el 0 de x₃ (opción a) es respuesta incompleta, e invertir el orden (opción d) es el otro distractor típico.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 17 · Máximo sobre un rectángulo</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En la región R: <span class="math">1 ≤ x ≤ 4 ; 0 ≤ y ≤ 2</span>, la función <span class="math">f = 3x − y</span> alcanza su valor máximo en el punto P =</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> (1 ; 2)</div><div class="opcion"><span class="op-letra">b)</span> (4 ; 2)</div><div class="opcion"><span class="op-letra">c)</span> (4 ; 0)</div><div class="opcion"><span class="op-letra">d)</span> (1 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Teorema que se usa</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Sobre una región poligonal acotada, un funcional lineal alcanza máximo y mínimo, y lo hace en puntos esquina.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Evaluar f en los cuatro vértices</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(1 ; 0) = 3&nbsp;&nbsp;&nbsp;f(4 ; 0) = 12&nbsp;&nbsp;&nbsp;f(4 ; 2) = 10&nbsp;&nbsp;&nbsp;f(1 ; 2) = 1</div><div class="calc-final">Máximo M = 12 en P = (4 ; 0)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>P = (4 ; 0). Intuición: f crece con x y decrece con y, así que conviene x lo más grande e y lo más chico posible.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 18 · Existencia de extremos en región no acotada</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En R: <span class="math">x + y ≥ 3 ; x ≥ 0 ; y ≥ 0</span>, la función <span class="math">f = x + 2y</span>:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> tiene máximo y tiene mínimo</div><div class="opcion"><span class="op-letra">b)</span> tiene máximo pero no tiene mínimo</div><div class="opcion"><span class="op-letra">c)</span> tiene mínimo pero no tiene máximo</div><div class="opcion"><span class="op-letra">d)</span> no tiene máximo ni mínimo</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Describir la región</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>R es el «exterior» del triángulo: todo el primer cuadrante por encima de la recta <span class="math">x + y = 3</span>. Es una región <b>no acotada</b>: contiene puntos con x o y tan grandes como se quiera.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Ver que no hay máximo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(t ; 0) = t, con (t ; 0) ∈ R para todo t ≥ 3 ⇒ f no está acotada superiormente</div><p>⇒ no tiene máximo.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Ver que sí hay mínimo</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Como los coeficientes de f son positivos, f decrece al acercarse al borde <span class="math">x + y = 3</span>. Se evalúa en los puntos esquina del borde:</p><div class="calc">f(3 ; 0) = 3&nbsp;&nbsp;&nbsp;f(0 ; 3) = 6</div><div class="calc-final">Mínimo m = 3 en (3 ; 0); no tiene máximo</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>Tiene mínimo pero no tiene máximo. En regiones no acotadas la existencia de cada extremo hay que justificarla: no vale evaluar en los vértices sin más.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 19 · Mínimo de un funcional (región acotada)</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El mínimo de <span class="math">f = −2x + y</span> sujeta a <span class="math">x + y ≤ 6 ; x ≤ 4 ; x ≥ 0 ; y ≥ 0</span> es m y se alcanza en el punto P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> m = −8 ; P = (4 ; 0)</div><div class="opcion"><span class="op-letra">b)</span> m = −8 ; P = (0 ; 4)</div><div class="opcion"><span class="op-letra">c)</span> m = −6 ; P = (4 ; 2)</div><div class="opcion"><span class="op-letra">d)</span> m = 0 ; P = (0 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Hallar los puntos esquina</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(0 ; 0), (4 ; 0), (4 ; 2) [x = 4 con x + y = 6], (0 ; 6)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Evaluar f</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(0 ; 0) = 0&nbsp;&nbsp;f(4 ; 0) = −8&nbsp;&nbsp;f(4 ; 2) = −6&nbsp;&nbsp;f(0 ; 6) = 6</div><div class="calc-final">m = −8 en P = (4 ; 0)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>m = −8 en P = (4 ; 0). El signo negativo del coeficiente de x indica que el mínimo «empuja» hacia x grande.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 20 · Solución del problema dual</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La tabla símplex final de un problema de máximo estándar (dos variables y dos holguras) es:</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">2</td><td style="">−1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">4</td></tr><tr class=""><td style="">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">−1</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">3</td></tr><tr class="sx-bottom"><td style="">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">3</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 41</td></tr></tbody></table></div><p>La solución del problema de <b>mínimo dual</b> asociado es: «el valor mínimo es m y se alcanza en P» para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> m = 41 ; P = (4 ; 3)</div><div class="opcion"><span class="op-letra">b)</span> m = 41 ; P = (3 ; 2)</div><div class="opcion"><span class="op-letra">c)</span> m = 5 ; P = (3 ; 2)</div><div class="opcion"><span class="op-letra">d)</span> m = 18 ; P = (2 ; 3)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Dónde se lee el dual</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">En la tabla óptima del primal, la solución del dual son los coeficientes de la fila inferior debajo de las columnas de las variables de holgura.</div><div class="calc">Bajo las holguras: 3 y 2 ⇒ P = (3 ; 2)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">El valor óptimo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Teorema de dualidad: el mínimo del dual es igual al máximo del primal.</div><div class="calc">De f − 41 se lee M = 41 ⇒ m = 41</div><div class="calc-final">m = 41 en P = (3 ; 2)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificación (opcional)</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El primal es max <span class="math">5x + 7y</span> con <span class="math">x + y ≤ 7</span>, <span class="math">x + 2y ≤ 10</span>; su óptimo es (4 ; 3) con f = 41, y en el dual: <span class="math">7·3 + 10·2 = 41</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>m = 41 en P = (3 ; 2). Distractor típico: responder con el punto óptimo del primal (4 ; 3) en lugar del dual.</p></div>
+  </div>
+</div></section><section class="tab-content" data-tab="final2">
+<div class="tema-intro">
+  <div class="tema-title-row">
+    <h2 class="tema-title">Final Modelo 2</h2>
+    <span class="tema-hint">20 ítems · opción múltiple · una sola correcta</span>
+  </div>
+  <p class="tema-desc">Estructura de los finales de la cátedra: ítems 1 a 10 de álgebra lineal y 11 a 20 de aplicaciones
+  (Leontief y programación lineal). <b>Regla de aprobación:</b> al menos 8 respuestas correctas y más correctas que incorrectas.
+  Intentá cada ítem antes de abrir los pasos y la respuesta.</p>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 1 · Punto de equilibrio</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Un fabricante de alfajores tiene costos fijos de $2400 mensuales. Producir cada caja cuesta $20. Si el punto de equilibrio se alcanza al vender 120 cajas por mes, entonces cada caja se vende a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> $ 60</div><div class="opcion"><span class="op-letra">b)</span> $ 40</div><div class="opcion"><span class="op-letra">c)</span> $ 30</div><div class="opcion"><span class="op-letra">d)</span> $ 50</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Plantear ingreso = costo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Punto de equilibrio: I(q) = C(q), con I(q) = p·q y C(q) = costo fijo + costo variable·q.</div><div class="calc">120·p = 2400 + 20·120</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Resolver</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">120·p = 2400 + 2400 = 4800 ⇒ p = 40</div><div class="calc-final">p = $40</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Con p = 40: ingreso = <span class="math">120·40 = 4800</span> y costo = <span class="math">2400 + 2400 = 4800</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>$40. Error frecuente: olvidar el costo variable y resolver <span class="math">120p = 2400</span> (daría $20).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 2 · Conjunto solución de un sistema</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto solución del sistema <span class="math">x + y + z = 2 ; x − y = 0 ; 2x + z = 2</span> es igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(0 ; 0 ; 2) + α·(1 ; 1 ; −2) / α ∈ ℝ}</div><div class="opcion"><span class="op-letra">b)</span> {(0 ; 0 ; 2)}</div><div class="opcion"><span class="op-letra">c)</span> {α·(1 ; 1 ; −2) / α ∈ ℝ}</div><div class="opcion"><span class="op-letra">d)</span> ∅</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Despejar</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x − y = 0 ⇒ y = x</div><div class="calc">2x + z = 2 ⇒ z = 2 − 2x</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Sustituir en la primera ecuación</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x + x + (2 − 2x) = 2 ⇒ 2 = 2 ✓ (identidad)</div><p>La primera ecuación no agrega información: sistema compatible <b>indeterminado</b> con un parámetro.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Escribir la solución</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Con x = α:</p><div class="calc-final">(x ; y ; z) = (0 ; 0 ; 2) + α·(1 ; 1 ; −2), α ∈ ℝ</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 4</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>La dirección (1 ; 1 ; −2) anula las tres ecuaciones homogéneas: <span class="math">1 + 1 − 2 = 0</span>, <span class="math">1 − 1 = 0</span>, <span class="math">2 − 2 = 0</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>Es una recta en ℝ³: solución particular (0 ; 0 ; 2) más la dirección (1 ; 1 ; −2). La opción c) es el sistema homogéneo asociado, no la solución del sistema dado.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 3 · Rango de una matriz</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El rango de <span class="mtx"><table><tbody><tr><td>1</td><td>2</td><td>1</td></tr><tr><td>2</td><td>4</td><td>2</td></tr><tr><td>1</td><td>3</td><td>2</td></tr></tbody></table></span> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 1</div><div class="opcion"><span class="op-letra">b)</span> 2</div><div class="opcion"><span class="op-letra">c)</span> 3</div><div class="opcion"><span class="op-letra">d)</span> 0</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Triangular</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">F₂ → F₂ − 2F₁ = (0 , 0 , 0)</div><div class="calc">F₃ → F₃ − F₁ = (0 , 1 , 1)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Contar filas no nulas</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Quedan dos filas no nulas: <span class="math">(1 , 2 , 1)</span> y <span class="math">(0 , 1 , 1)</span>.</p><div class="calc-final">rango = 2</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>Rango 2: la segunda fila es el doble de la primera, pero la tercera es independiente.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 4 · Intersección de rectas en el plano</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La intersección de L₁: <span class="math">y = 2x − 1</span> y L₂: X = α·(1 ; 3) + (0 ; 1) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(−2 ; −5)}</div><div class="opcion"><span class="op-letra">b)</span> {(2 ; 3)}</div><div class="opcion"><span class="op-letra">c)</span> vacía</div><div class="opcion"><span class="op-letra">d)</span> {(−2 ; −5) + α·(1 ; 3)}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Escribir L₂ por coordenadas</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x = α ; y = 1 + 3α</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Sustituir en L₁</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">1 + 3α = 2α − 1 ⇒ α = −2</div><div class="calc">x = −2 ; y = 1 + 3·(−2) = −5</div><div class="calc-final">L₁ ∩ L₂ = {(−2 ; −5)}</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>En L₁: <span class="math">2·(−2) − 1 = −5</span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>Un único punto: (−2 ; −5). Como las pendientes son distintas (2 y 3), las rectas no podían ser paralelas.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 5 · Recta paralela por un punto</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sea L: X = α·(2 ; −1 ; 3) + (1 ; 0 ; 2). Una ecuación paramétrica de la recta paralela a L que pasa por el punto (0 ; 1 ; 4) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> X = α·(2 ; −1 ; 3) + (0 ; 1 ; 4)</div><div class="opcion"><span class="op-letra">b)</span> X = α·(0 ; 1 ; 4) + (2 ; −1 ; 3)</div><div class="opcion"><span class="op-letra">c)</span> X = α·(2 ; −1 ; 3) + (1 ; 0 ; 2)</div><div class="opcion"><span class="op-letra">d)</span> X = α·(0 ; 1 ; 4) + (1 ; 0 ; 2)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Qué se conserva y qué cambia</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Rectas paralelas ⟺ mismo vector director (o múltiplo). El punto de paso es el nuevo punto.</div><div class="calc">dirección: (2 ; −1 ; 3) — punto de paso: (0 ; 1 ; 4)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Escribir la ecuación</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc-final">X = α·(2 ; −1 ; 3) + (0 ; 1 ; 4)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Descartar el distractor clásico</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>La opción b) intercambia los papeles: usa el punto como dirección y la dirección como punto. En X = α·v + P, el vector que multiplica a α es siempre la <b>dirección</b>.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>X = α·(2 ; −1 ; 3) + (0 ; 1 ; 4).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 6 · Matriz inversa 2×2</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La matriz inversa de <span class="mtx"><table><tbody><tr><td>2</td><td>5</td></tr><tr><td>1</td><td>3</td></tr></tbody></table></span> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> <span class="mtx"><table><tbody><tr><td>3</td><td>−5</td></tr><tr><td>−1</td><td>2</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">b)</span> <span class="mtx"><table><tbody><tr><td>2</td><td>−5</td></tr><tr><td>−1</td><td>3</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">c)</span> <span class="mtx"><table><tbody><tr><td>3</td><td>5</td></tr><tr><td>1</td><td>2</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">d)</span> <span class="mtx"><table><tbody><tr><td>1/2</td><td>1/5</td></tr><tr><td>1</td><td>1/3</td></tr></tbody></table></span></div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Fórmula de la inversa 2×2</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Si A = (a b ; c d) con det(A) = ad − bc ≠ 0, entonces A⁻¹ = 1/det(A) · (d −b ; −c a).</div><div class="calc">det = 2·3 − 5·1 = 1</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Aplicar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Como det = 1, la inversa es directamente la adjunta transpuesta:</p><div style="text-align:center">A⁻¹ = <span class="mtx"><table><tbody><tr><td>3</td><td>−5</td></tr><tr><td>−1</td><td>2</td></tr></tbody></table></span></div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>A·A⁻¹ = <span class="mtx"><table><tbody><tr><td>2·3−5</td><td>−10+10</td></tr><tr><td>3−3</td><td>−5+6</td></tr></tbody></table></span> = <span class="mtx"><table><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></tbody></table></span> ✓.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>Se intercambian los elementos de la diagonal principal y se cambia el signo de los otros dos. La opción d) (invertir cada elemento) es el error conceptual clásico: la inversa de una matriz no se calcula elemento a elemento.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 7 · Elemento de un producto</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si A = <span class="mtx"><table><tbody><tr><td>1</td><td>−2</td></tr><tr><td>3</td><td>0</td></tr></tbody></table></span>, B = <span class="mtx"><table><tbody><tr><td>2</td><td>1</td></tr><tr><td>−1</td><td>4</td></tr></tbody></table></span> y C = A·B, entonces <span class="math">c₂₁</span> es igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> −6</div><div class="opcion"><span class="op-letra">b)</span> 1</div><div class="opcion"><span class="op-letra">c)</span> 6</div><div class="opcion"><span class="op-letra">d)</span> 12</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Fila 2 de A por columna 1 de B</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">c₂₁ = 3·2 + 0·(−1) = 6</div><div class="calc-final">c₂₁ = 6</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p><span class="math">c₂₁ = 6</span>. (Fila 2 – columna 1; los subíndices se leen fila–columna.)</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 8 · Compatibilidad según un parámetro</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los k para los cuales el sistema de matriz ampliada</p><div style="text-align:center;margin:8px 0"><span class="mtx"><table><tbody><tr><td>1</td><td>2</td><td>3</td><td style="border-left:1.5px solid #64748b;">1</td></tr><tr><td>0</td><td>1</td><td>1</td><td style="border-left:1.5px solid #64748b;">2</td></tr><tr><td>1</td><td>3</td><td>4</td><td style="border-left:1.5px solid #64748b;">k</td></tr></tbody></table></span></div><p>es <b>compatible</b> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> ℝ − {3}</div><div class="opcion"><span class="op-letra">b)</span> {3}</div><div class="opcion"><span class="op-letra">c)</span> ℝ</div><div class="opcion"><span class="op-letra">d)</span> ∅</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Triangular</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">F₃ → F₃ − F₁ − F₂ = (0 , 0 , 0 | k − 3)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Analizar</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Una fila (0 0 0 | c) hace al sistema incompatible si c ≠ 0, y desaparece si c = 0.</div><div class="calc">compatible ⟺ k − 3 = 0 ⟺ k = 3</div><div class="calc-final">{3}</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Qué pasa si k = 3</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Queda un sistema de rango 2 con 3 incógnitas: compatible <b>indeterminado</b>. Compatible incluye tanto solución única como infinitas soluciones.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p><span class="math">{3}</span>. Notar que la pregunta gemela «para qué k es incompatible» tendría respuesta <span class="math">ℝ − {3}</span>.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 9 · Base de un subespacio de ℝ⁴</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una base de S = {x ∈ ℝ⁴ : <span class="math">x₁ − x₂ = 0 ; x₃ + x₄ = 0</span>} es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(1 ; 1 ; 0 ; 0) ; (0 ; 0 ; 1 ; −1)}</div><div class="opcion"><span class="op-letra">b)</span> {(1 ; −1 ; 0 ; 0) ; (0 ; 0 ; 1 ; 1)}</div><div class="opcion"><span class="op-letra">c)</span> {(1 ; 1 ; 0 ; 0)}</div><div class="opcion"><span class="op-letra">d)</span> {(1 ; 1 ; 0 ; 0) ; (0 ; 0 ; 1 ; −1) ; (1 ; 1 ; 1 ; −1)}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Dimensión esperada</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">dim S = n − (cantidad de ecuaciones independientes) = 4 − 2 = 2.</div><p>Descarta las opciones con 1 o 3 vectores (además, en la d) el tercer vector es suma de los otros dos: no sería LI).</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Parametrizar</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x₂ = x₁ ; x₄ = −x₃</div><div class="calc">(x₁ ; x₁ ; x₃ ; −x₃) = x₁·(1 ; 1 ; 0 ; 0) + x₃·(0 ; 0 ; 1 ; −1)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Chequear pertenencia</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>(1 ; 1 ; 0 ; 0): <span class="math">1 − 1 = 0</span> ✓, <span class="math">0 + 0 = 0</span> ✓. (0 ; 0 ; 1 ; −1): <span class="math">0 − 0 = 0</span> ✓, <span class="math">1 − 1 = 0</span> ✓. Y son LI.</p><div class="calc-final">Base: {(1 ; 1 ; 0 ; 0) ; (0 ; 0 ; 1 ; −1)}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>La opción b) falla porque sus vectores <b>no</b> satisfacen las ecuaciones (<span class="math">1 − (−1) = 2 ≠ 0</span>): un conjunto no puede ser base de S si sus vectores no están en S.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 10 · Pertenencia a un subespacio generado</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El vector v = (1 ; −1 ; c) pertenece al subespacio S = ⟨(1 ; 1 ; 0) ; (0 ; 2 ; 1)⟩ para c igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 1</div><div class="opcion"><span class="op-letra">b)</span> −1</div><div class="opcion"><span class="op-letra">c)</span> 0</div><div class="opcion"><span class="op-letra">d)</span> 2</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Plantear la combinación lineal</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(1 ; −1 ; c) = α·(1 ; 1 ; 0) + β·(0 ; 2 ; 1)</div><p>Igualando coordenada a coordenada:</p><div class="calc">α = 1&nbsp;&nbsp;;&nbsp;&nbsp;α + 2β = −1&nbsp;&nbsp;;&nbsp;&nbsp;β = c</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Resolver</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">α = 1 ⇒ 1 + 2β = −1 ⇒ β = −1 ⇒ c = −1</div><div class="calc-final">c = −1</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">1·(1 ; 1 ; 0) + (−1)·(0 ; 2 ; 1) = (1 ; −1 ; −1) ✓</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>c = −1. El método es siempre el mismo: plantear v como combinación lineal de los generadores y resolver el sistema.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 11 · Leontief: demanda desde la producción</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La matriz de tecnología de una economía de dos rubros es <span class="mtx"><table><tbody><tr><td>0,3</td><td>0,2</td></tr><tr><td>0,6</td><td>0,4</td></tr></tbody></table></span>. La demanda externa que se satisface con una producción de (100 ; 200) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> (30 ; 60)</div><div class="opcion"><span class="op-letra">b)</span> (70 ; 140)</div><div class="opcion"><span class="op-letra">c)</span> (130 ; 260)</div><div class="opcion"><span class="op-letra">d)</span> (60 ; 30)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Consumo interno</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">C·x = (0,3·100 + 0,2·200 ; 0,6·100 + 0,4·200) = (30 + 40 ; 60 + 80) = (70 ; 140)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Demanda externa</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">d = x − C·x</div><div class="calc">d = (100 ; 200) − (70 ; 140) = (30 ; 60)</div><div class="calc-final">d = (30 ; 60)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>d = (30 ; 60). El distractor (70 ; 140) es el consumo interno; el sentido inverso (hallar x dada d) requiere resolver <span class="math">(I − C)·x = d</span>, no una resta.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 12 · Puntos esquina</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean la región R: <span class="math">x + y ≤ 10 ; y ≥ 1 ; x ≥ 0</span> y los puntos O = (0 ; 0); A = (9 ; 1); B = (0 ; 1); C = (0 ; 10) y D = (10 ; 0). Los puntos esquina de R son:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> O, A y C</div><div class="opcion"><span class="op-letra">b)</span> A, B y C</div><div class="opcion"><span class="op-letra">c)</span> B, C y D</div><div class="opcion"><span class="op-letra">d)</span> O, B y C</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Intersecar bordes de a pares</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x = 0 con y = 1: (0 ; 1) = B ✓</div><div class="calc">y = 1 con x + y = 10: (9 ; 1) = A ✓</div><div class="calc">x = 0 con x + y = 10: (0 ; 10) = C ✓</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Descartar O y D</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>O = (0 ; 0) y D = (10 ; 0) no cumplen <span class="math">y ≥ 1</span>: no pertenecen a R.</p><div class="calc-final">Puntos esquina: A(9 ; 1), B(0 ; 1), C(0 ; 10)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>A, B y C. La restricción <span class="math">y ≥ 1</span> «levanta» el piso de la región: el origen queda afuera.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 13 · Propiedades del determinante</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si A y B son matrices 2×2 con det(A) = 3 y det(B) = 2, entonces <span class="math">det(2·A·B⁻¹)</span> =</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 3/2</div><div class="opcion"><span class="op-letra">b)</span> 24</div><div class="opcion"><span class="op-letra">c)</span> 6</div><div class="opcion"><span class="op-letra">d)</span> 2/3</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Propiedades que se usan</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">det(k·M) = kⁿ·det(M) para M de n×n&nbsp;&nbsp;·&nbsp;&nbsp;det(M·N) = det(M)·det(N)&nbsp;&nbsp;·&nbsp;&nbsp;det(B⁻¹) = 1/det(B)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Aplicar (n = 2)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(2·A·B⁻¹) = 2² · det(A) · det(B⁻¹) = 4 · 3 · 1/2 = 6</div><div class="calc-final">det(2·A·B⁻¹) = 6</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>6. El error más frecuente: usar <span class="math">det(2M) = 2·det(M)</span> en vez de <span class="math">2²·det(M)</span> — el escalar sale elevado al orden de la matriz.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 14 · Invertibilidad según k</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los k ∈ ℝ para los cuales D = <span class="mtx"><table><tbody><tr><td>1</td><td>0</td><td>2</td></tr><tr><td>2</td><td>1</td><td>k</td></tr><tr><td>0</td><td>1</td><td>3</td></tr></tbody></table></span> es inversible es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {7}</div><div class="opcion"><span class="op-letra">b)</span> ℝ − {−7}</div><div class="opcion"><span class="op-letra">c)</span> ℝ − {7}</div><div class="opcion"><span class="op-letra">d)</span> ℝ</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Determinante (desarrollo por la primera fila)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(D) = 1·(1·3 − k·1) − 0 + 2·(2·1 − 0) = 3 − k + 4 = 7 − k</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Condición</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">7 − k ≠ 0 ⇒ k ≠ 7</div><div class="calc-final">k ∈ ℝ − {7}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p><span class="math">ℝ − {7}</span>.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 15 · Construcción de la matriz de tecnología</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En una economía de dos rubros interdependientes I y II, para producir $1 de I se requieren $0,20 de I y $0,50 de II; para producir $1 de II se requieren $0,40 de I y $0,30 de II. La matriz de tecnología de esta economía es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> <span class="mtx"><table><tbody><tr><td>0,2</td><td>0,4</td></tr><tr><td>0,5</td><td>0,3</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">b)</span> <span class="mtx"><table><tbody><tr><td>0,2</td><td>0,5</td></tr><tr><td>0,4</td><td>0,3</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">c)</span> <span class="mtx"><table><tbody><tr><td>0,8</td><td>−0,4</td></tr><tr><td>−0,5</td><td>0,7</td></tr></tbody></table></span></div><div class="opcion"><span class="op-letra">d)</span> <span class="mtx"><table><tbody><tr><td>0,5</td><td>0,2</td></tr><tr><td>0,3</td><td>0,4</td></tr></tbody></table></span></div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Regla de armado</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">cᵢⱼ = cantidad del rubro i necesaria para producir $1 del rubro j. Los datos de cada producto llenan una COLUMNA.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Ubicar los datos</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">Producir I: columna 1 = (0,2 ; 0,5)&nbsp;&nbsp;·&nbsp;&nbsp;Producir II: columna 2 = (0,4 ; 0,3)</div><div style="text-align:center">C = <span class="mtx"><table><tbody><tr><td>0,2</td><td>0,4</td></tr><tr><td>0,5</td><td>0,3</td></tr></tbody></table></span></div><div class="calc-final">C = (0,2  0,4 ; 0,5  0,3)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>La opción b) es la transpuesta (datos por filas): es el error de armado más común. La opción c) es I − C, que aparece en el modelo pero no es la matriz de tecnología.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 16 · Mínimo de un funcional en ℝ³</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El mínimo de <span class="math">f = 2x − y + 3z</span> sujeta a <span class="math">x + y + z ≤ 8 ; y + z ≤ 5 ; x ≥ 0 ; y ≥ 0 ; z ≥ 0</span> es m y se alcanza en P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> m = −5 ; P = (0 ; 5 ; 0)</div><div class="opcion"><span class="op-letra">b)</span> m = 0 ; P = (0 ; 0 ; 0)</div><div class="opcion"><span class="op-letra">c)</span> m = −5 ; P = (5 ; 0)</div><div class="opcion"><span class="op-letra">d)</span> m = 1 ; P = (3 ; 5 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Razonar por los coeficientes</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>f empeora (crece) con x y con z, y mejora (decrece) con y. Para minimizar: x y z lo más chicos posible (x = z = 0) e y lo más grande posible.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Maximizar y con x = z = 0</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">y + z ≤ 5 ⇒ y ≤ 5&nbsp;&nbsp;·&nbsp;&nbsp;x + y + z ≤ 8 ⇒ y ≤ 8</div><div class="calc">y = 5 ⇒ P = (0 ; 5 ; 0), f = −5</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Confirmar con los vértices</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(0;0;0) = 0, f(8;0;0) = 16, f(0;0;5) = 15, f(3;5;0) = 1, f(3;0;5) = 21, f(0;5;0) = −5</div><div class="calc-final">m = −5 en P = (0 ; 5 ; 0)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>m = −5 en P = (0 ; 5 ; 0). La opción c) omite una coordenada: en un problema con tres variables el punto tiene tres coordenadas.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 17 · Lectura de tabla símplex (con tres holguras)</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Esta es una tabla símplex de un problema estándar de maximización (variables x₁, x₂ y tres holguras):</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">−1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">6</td></tr><tr class=""><td style="">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">2</td></tr><tr class=""><td style="">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">−1</td><td style="">1</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">4</td></tr><tr class="sx-bottom"><td style="">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">3</td><td style="">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 26</td></tr></tbody></table></div><p>El máximo de f es M y se alcanza en P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> M = 26 y P = (6 ; 2)</div><div class="opcion"><span class="op-letra">b)</span> M = 26 y P = (2 ; 6)</div><div class="opcion"><span class="op-letra">c)</span> M = 4 y P = (2 ; 6 ; 4)</div><div class="opcion"><span class="op-letra">d)</span> M = 26 y P = (2 ; 6 ; 4)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Confirmar optimalidad y leer M</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Fila inferior: 0, 0, 3, 1, 0 — sin negativos ⇒ tabla óptima. <span class="math">M = 26</span>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Identificar básicas</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Columnas canónicas: x₂ (básica en la fila 1, vale 6), x₁ (fila 2, vale 2) y la tercera holgura (fila 3, vale 4).</p><div class="calc">x₁ = 2 ; x₂ = 6 ; s₃ = 4</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Armar el punto</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El punto P se escribe sólo con las variables de <b>decisión</b>; las holguras no forman parte de P.</p><div class="calc-final">M = 26 en P = (2 ; 6)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>M = 26, P = (2 ; 6). Dos trampas en una: el orden (la fila 1 corresponde a x₂, no a x₁) y no incluir la holgura s₃ = 4 en el punto.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 18 · Tabla símplex inicial desde un enunciado</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Con las máquinas I y II se producen los artículos A y B. Se dispone de 40 hs de I y 60 hs de II. Cada unidad de A requiere 1 h de I y 3 hs de II; cada unidad de B, 2 hs de I y 1 h de II. Se gana $5 por cada unidad de A y $4 por cada unidad de B. La tabla símplex inicial para el problema de maximizar la ganancia f es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> <div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">60</td></tr><tr class=""><td style="">3</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">40</td></tr><tr class="sx-bottom"><td style="">5</td><td style="">4</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f</td></tr></tbody></table></div></div><div class="opcion"><span class="op-letra">b)</span> <div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">40</td></tr><tr class=""><td style="">3</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">60</td></tr><tr class="sx-bottom"><td style="">5</td><td style="">4</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f</td></tr></tbody></table></div></div><div class="opcion"><span class="op-letra">c)</span> <div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">3</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">40</td></tr><tr class=""><td style="">2</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">60</td></tr><tr class="sx-bottom"><td style="">5</td><td style="">4</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f</td></tr></tbody></table></div></div><div class="opcion"><span class="op-letra">d)</span> <div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">40</td></tr><tr class=""><td style="">3</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">60</td></tr><tr class="sx-bottom"><td style="">−5</td><td style="">−4</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 128</td></tr></tbody></table></div></div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Plantear el modelo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">max f = 5x + 4y</div><div class="calc">máquina I: 1x + 2y ≤ 40&nbsp;&nbsp;·&nbsp;&nbsp;máquina II: 3x + 1y ≤ 60&nbsp;&nbsp;·&nbsp;&nbsp;x, y ≥ 0</div><p>Cada <b>restricción</b> corresponde a una máquina (recurso); cada <b>columna</b>, a un artículo.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Armar la tabla</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Se agregan las holguras (matriz identidad), los términos independientes 40 y 60, y la fila de ganancias:</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">2</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">40</td></tr><tr class=""><td style="">3</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">60</td></tr><tr class="sx-bottom"><td style="">5</td><td style="">4</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f</td></tr></tbody></table></div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Descartar distractores</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>La opción a) intercambia las disponibilidades (40 y 60); la c) transpone los consumos (pone los datos de cada artículo como fila de recursos); la d) corresponde a otra convención de fila objetivo y además ya trae el valor óptimo, cosa imposible en una tabla <b>inicial</b>.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>La tabla correcta es la b). Clave: los coeficientes de cada restricción se leen «por recurso», y los datos de cada artículo bajan por columna.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 19 · Máximo sobre un polígono</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En la región R de vértices O = (0 ; 0), A = (2 ; 3) y B = (5 ; 1), la función <span class="math">f = x + y</span> alcanza su valor máximo:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> en ningún punto</div><div class="opcion"><span class="op-letra">b)</span> sólo en el punto A</div><div class="opcion"><span class="op-letra">c)</span> sólo en el punto B</div><div class="opcion"><span class="op-letra">d)</span> en todo el segmento AB</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Evaluar en los vértices</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(O) = 0&nbsp;&nbsp;&nbsp;f(A) = 2 + 3 = 5&nbsp;&nbsp;&nbsp;f(B) = 5 + 1 = 6</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Decidir unicidad</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">El máximo se alcanza en todo un lado sólo si f toma el mismo valor máximo en dos vértices consecutivos.</div><p>Acá el máximo (6) se da en un único vértice.</p><div class="calc-final">Máximo M = 6, sólo en B = (5 ; 1)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>Sólo en B. Si f hubiera valido 6 también en A, el máximo se alcanzaría en todo el segmento AB — ese es el caso que evalúa la opción d).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 20 · Existencia de extremos</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En R: <span class="math">y ≤ 4 ; x ≥ 0 ; y ≥ 0</span>, la función <span class="math">f = x − y</span>:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> tiene máximo pero no tiene mínimo</div><div class="opcion"><span class="op-letra">b)</span> tiene mínimo pero no tiene máximo</div><div class="opcion"><span class="op-letra">c)</span> no tiene máximo ni mínimo</div><div class="opcion"><span class="op-letra">d)</span> tiene máximo y tiene mínimo</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Describir la región</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Es la franja horizontal 0 ≤ y ≤ 4 del primer cuadrante: no acotada hacia la derecha (x → +∞).</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Máximo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(t ; 0) = t → +∞ cuando t crece ⇒ no tiene máximo</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Mínimo</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Para minimizar x − y: x lo más chico (x = 0) e y lo más grande (y = 4).</p><div class="calc">f(0 ; 4) = −4, y para todo punto de R: f = x − y ≥ 0 − 4 = −4</div><div class="calc-final">Mínimo m = −4 en (0 ; 4); no tiene máximo</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>Tiene mínimo pero no máximo. El argumento de acotación <span class="math">f ≥ −4</span> junto con un punto donde se alcanza la cota es la justificación completa de que el mínimo existe.</p></div>
+  </div>
+</div></section><section class="tab-content" data-tab="final3">
+<div class="tema-intro">
+  <div class="tema-title-row">
+    <h2 class="tema-title">Final Modelo 3</h2>
+    <span class="tema-hint">20 ítems · opción múltiple · una sola correcta</span>
+  </div>
+  <p class="tema-desc">Estructura de los finales de la cátedra: ítems 1 a 10 de álgebra lineal y 11 a 20 de aplicaciones
+  (Leontief y programación lineal). <b>Regla de aprobación:</b> al menos 8 respuestas correctas y más correctas que incorrectas.
+  Intentá cada ítem antes de abrir los pasos y la respuesta.</p>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 1 · Recta paralela a un eje</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una ecuación paramétrica de la recta paralela al eje x que pasa por el punto (3 ; −2) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> X = α·(1 ; 0) + (3 ; −2)</div><div class="opcion"><span class="op-letra">b)</span> X = α·(0 ; 1) + (3 ; −2)</div><div class="opcion"><span class="op-letra">c)</span> X = α·(3 ; −2) + (1 ; 0)</div><div class="opcion"><span class="op-letra">d)</span> X = α·(1 ; 1) + (3 ; −2)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Dirección de una paralela al eje x</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Las rectas paralelas al eje x tienen dirección (1 ; 0); las paralelas al eje y, dirección (0 ; 1).</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Escribir la ecuación</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc-final">X = α·(1 ; 0) + (3 ; −2)</div><p>Es la recta de ecuación implícita <span class="math">y = −2</span>: todos sus puntos tienen segunda coordenada −2.</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>X = α·(1 ; 0) + (3 ; −2). La opción b) es la paralela al eje <b>y</b> por el mismo punto — el distractor simétrico.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 2 · Compatibilidad con parámetro</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los a para los cuales el sistema de matriz ampliada</p><div style="text-align:center;margin:8px 0"><span class="mtx"><table><tbody><tr><td>1</td><td>−1</td><td>2</td><td style="border-left:1.5px solid #64748b;">3</td></tr><tr><td>0</td><td>2</td><td>1</td><td style="border-left:1.5px solid #64748b;">1</td></tr><tr><td>2</td><td>0</td><td>5</td><td style="border-left:1.5px solid #64748b;">a</td></tr></tbody></table></span></div><p>es <b>compatible</b> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> ℝ − {7}</div><div class="opcion"><span class="op-letra">b)</span> {7}</div><div class="opcion"><span class="op-letra">c)</span> ℝ</div><div class="opcion"><span class="op-letra">d)</span> {0}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Triangular</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">F₃ → F₃ − 2F₁ = (0 , 2 , 1 | a − 6)</div><div class="calc">F₃ → F₃ − F₂ = (0 , 0 , 0 | a − 7)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Analizar la fila nula</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">(0 0 0 | c): si c ≠ 0 el sistema es incompatible; si c = 0 la fila se descarta.</div><div class="calc">compatible ⟺ a − 7 = 0 ⟺ a = 7</div><div class="calc-final">{7}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p><span class="math">{7}</span>. Con a = 7 el sistema resulta compatible indeterminado (rango 2 < 3 incógnitas).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 3 · Pertenencia de un punto con parámetro</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El punto P = (1 ; 2 ; b) pertenece a la recta L: X = α·(2 ; −1 ; 1) + (−1 ; 3 ; 0) para b igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> b = 0</div><div class="opcion"><span class="op-letra">b)</span> b = −1</div><div class="opcion"><span class="op-letra">c)</span> b = 1</div><div class="opcion"><span class="op-letra">d)</span> ningún b</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Hallar α con las coordenadas conocidas</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">−1 + 2α = 1 ⇒ α = 1</div><div class="calc">chequeo en y: 3 − 1 = 2 ✓ (el mismo α sirve)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Despejar b con ese α</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">z: 0 + 1·α = b ⇒ b = 1</div><div class="calc-final">b = 1</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>b = 1. Si el α de la primera coordenada no verificara la segunda, la respuesta sería «ningún b»: por eso el chequeo intermedio es obligatorio.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 4 · Intersección de rectas en ℝ³</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La intersección de L: X = α·(1 ; 1 ; 0) + (0 ; 0 ; 1) y L′: X = β·(0 ; 1 ; 1) + (1 ; 0 ; 0) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(1 ; 1 ; 1)}</div><div class="opcion"><span class="op-letra">b)</span> vacía</div><div class="opcion"><span class="op-letra">c)</span> {(0 ; 0 ; 1)}</div><div class="opcion"><span class="op-letra">d)</span> {(1 ; 0 ; 0)}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Igualar los puntos genéricos</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Punto de L: <span class="math">(α ; α ; 1)</span> — punto de L′: <span class="math">(1 ; β ; β)</span>. Igualando:</p><div class="calc">α = 1&nbsp;&nbsp;;&nbsp;&nbsp;α = β&nbsp;&nbsp;;&nbsp;&nbsp;1 = β</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Resolver el sistema en α y β</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>α = 1, β = 1, y la tercera ecuación se verifica: <span class="math">1 = 1</span> ✓. Parámetros distintos para cada recta: es el punto clave del planteo.</p><div class="calc">punto: (1 ; 1 ; 1)</div><div class="calc-final">L ∩ L′ = {(1 ; 1 ; 1)}</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar en ambas rectas</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">L con α = 1: (1 ; 1 ; 1) ✓&nbsp;&nbsp;·&nbsp;&nbsp;L′ con β = 1: (1 ; 1 ; 1) ✓</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>(1 ; 1 ; 1). Error clásico: usar el <b>mismo</b> parámetro α para las dos rectas — el sistema queda mal planteado y suele dar vacío.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 5 · Recta como intersección de planos</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una ecuación paramétrica de la recta <span class="math">{(x ; y ; z) : x + y + z = 2 ; x − y + z = 0}</span> es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> X = α·(−1 ; 0 ; 1) + (1 ; 1 ; 0)</div><div class="opcion"><span class="op-letra">b)</span> X = α·(1 ; 1 ; 0) + (−1 ; 0 ; 1)</div><div class="opcion"><span class="op-letra">c)</span> X = α·(1 ; −1 ; 1) + (2 ; 0 ; 0)</div><div class="opcion"><span class="op-letra">d)</span> X = α·(−1 ; 0 ; 1) + (2 ; 0 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Restar las ecuaciones</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(x + y + z) − (x − y + z) = 2 − 0 ⇒ 2y = 2 ⇒ y = 1</div><p>Sustituyendo: <span class="math">x + z = 1 ⇒ x = 1 − z</span>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Parametrizar con z = α</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(x ; y ; z) = (1 − α ; 1 ; α) = (1 ; 1 ; 0) + α·(−1 ; 0 ; 1)</div><div class="calc-final">X = α·(−1 ; 0 ; 1) + (1 ; 1 ; 0)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El punto (1 ; 1 ; 0) satisface ambos planos (<span class="math">1 + 1 + 0 = 2</span>, <span class="math">1 − 1 + 0 = 0</span>), y la dirección (−1 ; 0 ; 1) anula ambas ecuaciones homogéneas: <span class="math">−1 + 0 + 1 = 0</span> ✓ dos veces.</p><p>La opción d) tiene la dirección correcta pero el punto (2 ; 0 ; 0) no cumple la segunda ecuación (<span class="math">2 − 0 + 0 = 2 ≠ 0</span>).</p></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>X = α·(−1 ; 0 ; 1) + (1 ; 1 ; 0). Verificar siempre <b>punto y dirección</b> por separado: los distractores suelen fallar en uno solo de los dos.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 6 · Base de un subespacio</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Una base de S = {x ∈ ℝ³ : <span class="math">x₂ = 0</span>} es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {(1 ; 0 ; 0) ; (0 ; 0 ; 1)}</div><div class="opcion"><span class="op-letra">b)</span> {(0 ; 1 ; 0)}</div><div class="opcion"><span class="op-letra">c)</span> {(1 ; 0 ; 0) ; (0 ; 1 ; 0)}</div><div class="opcion"><span class="op-letra">d)</span> {(1 ; 0 ; 0) ; (0 ; 0 ; 1) ; (1 ; 0 ; 1)}</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Describir S</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>S es el conjunto de ternas <span class="math">(x₁ ; 0 ; x₃)</span>: el plano coordenado xz. Su dimensión es <span class="math">3 − 1 = 2</span>.</p><div class="calc">(x₁ ; 0 ; x₃) = x₁·(1 ; 0 ; 0) + x₃·(0 ; 0 ; 1)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Elegir la opción</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>La opción c) incluye (0 ; 1 ; 0), que <b>no</b> pertenece a S (su segunda coordenada es 1). La d) tiene 3 vectores (LD: el tercero es suma de los otros dos). La b) tiene un solo vector y además no está en S.</p><div class="calc-final">Base: {(1 ; 0 ; 0) ; (0 ; 0 ; 1)}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>{(1 ; 0 ; 0) ; (0 ; 0 ; 1)}. La ecuación <span class="math">x₂ = 0</span> elimina el segundo vector canónico, no los otros dos.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 7 · Pertenencia a un conjunto de matrices</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sea M = {X ∈ ℝ²ˣ² : X = Xᵗ} (matrices simétricas). Si A = <span class="mtx"><table><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>3</td></tr></tbody></table></span> y B = <span class="mtx"><table><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></tbody></table></span>, entonces:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> A ∈ M y B ∈ M</div><div class="opcion"><span class="op-letra">b)</span> A ∉ M y B ∈ M</div><div class="opcion"><span class="op-letra">c)</span> A ∉ M y B ∉ M</div><div class="opcion"><span class="op-letra">d)</span> A ∈ M y B ∉ M</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Qué significa ser simétrica</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">X = Xᵗ ⟺ los elementos fuera de la diagonal son iguales entre sí: x₁₂ = x₂₁.</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Chequear A y B</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">A: a₁₂ = 2 = a₂₁ ⇒ A = Aᵗ ⇒ A ∈ M</div><div class="calc">B: b₁₂ = 1 ≠ −1 = b₂₁ ⇒ B ≠ Bᵗ ⇒ B ∉ M</div><div class="calc-final">A ∈ M y B ∉ M</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: d)</strong></div><p>A ∈ M y B ∉ M. (B es antisimétrica: Bᵗ = −B, que es otra condición distinta.)</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 8 · Dimensión de un generado</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La dimensión de S = ⟨(1 ; 2 ; −1) ; (2 ; 4 ; −2) ; (0 ; 1 ; 1)⟩ es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 3</div><div class="opcion"><span class="op-letra">b)</span> 1</div><div class="opcion"><span class="op-letra">c)</span> 2</div><div class="opcion"><span class="op-letra">d)</span> 0</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Detectar vectores múltiplos</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">(2 ; 4 ; −2) = 2·(1 ; 2 ; −1) ⇒ aporta nada nuevo</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Ver que los otros dos son LI</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>(1 ; 2 ; −1) y (0 ; 1 ; 1) no son múltiplos ⇒ LI.</p><div class="calc-final">dim S = 2</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>dim S = 2. Los generadores repetidos (o proporcionales) no suman dimensión.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 9 · Determinante de un producto</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si A ∈ ℝ³ˣ³ con det(A) = −2 y B = <span class="mtx"><table><tbody><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>3</td><td>0</td></tr><tr><td>1</td><td>4</td><td>2</td></tr></tbody></table></span>, entonces det(A·B) =</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> −12</div><div class="opcion"><span class="op-letra">b)</span> 12</div><div class="opcion"><span class="op-letra">c)</span> −4</div><div class="opcion"><span class="op-letra">d)</span> 4</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Determinante de B (matriz triangular inferior)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">El determinante de una matriz triangular es el producto de su diagonal.</div><div class="calc">det(B) = 1·3·2 = 6</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Producto de determinantes</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">det(A·B) = det(A)·det(B)</div><div class="calc">det(A·B) = (−2)·6 = −12</div><div class="calc-final">det(A·B) = −12</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>−12. Reconocer la matriz triangular ahorra todo el desarrollo por cofactores.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 10 · Matriz no inversible según a</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El conjunto de todos los a ∈ ℝ para los cuales <span class="mtx"><table><tbody><tr><td>a</td><td>2</td></tr><tr><td>3</td><td>a</td></tr></tbody></table></span> <b>no</b> es inversible es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> {6}</div><div class="opcion"><span class="op-letra">b)</span> {−√6 ; √6}</div><div class="opcion"><span class="op-letra">c)</span> {−6 ; 6}</div><div class="opcion"><span class="op-letra">d)</span> ∅</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Condición de no inversibilidad</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">A no es inversible ⟺ det(A) = 0.</div><div class="calc">det = a·a − 2·3 = a² − 6 = 0</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Resolver la cuadrática</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">a² = 6 ⇒ a = √6 o a = −√6</div><div class="calc-final">{−√6 ; √6}</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p><span class="math">{−√6 ; √6}</span>. Dos errores típicos: olvidar la raíz negativa, o resolver <span class="math">a² = 36</span> y responder ±6.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 11 · Leontief: producción desde la demanda</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La matriz de tecnología de una economía es C = <span class="mtx"><table><tbody><tr><td>0,2</td><td>0,4</td></tr><tr><td>0,4</td><td>0,2</td></tr></tbody></table></span>. La producción necesaria para satisfacer una demanda externa de (24 ; 24) es:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> (24 ; 24)</div><div class="opcion"><span class="op-letra">b)</span> (60 ; 60)</div><div class="opcion"><span class="op-letra">c)</span> (40 ; 40)</div><div class="opcion"><span class="op-letra">d)</span> (14,4 ; 14,4)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Plantear el modelo (sentido inverso al habitual)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">x = C·x + d ⇒ (I − C)·x = d. Acá el dato es d y la incógnita es x: hay que RESOLVER el sistema, no restar.</div><div style="text-align:center">(I − C) = <span class="mtx"><table><tbody><tr><td>0,8</td><td>−0,4</td></tr><tr><td>−0,4</td><td>0,8</td></tr></tbody></table></span></div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Resolver (I − C)·x = d</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">0,8·x₁ − 0,4·x₂ = 24&nbsp;&nbsp;;&nbsp;&nbsp;−0,4·x₁ + 0,8·x₂ = 24</div><p>Sumando ambas ecuaciones: <span class="math">0,4·x₁ + 0,4·x₂ = 48 ⇒ x₁ + x₂ = 120</span>. Por simetría (las ecuaciones se intercambian al permutar x₁ y x₂): <span class="math">x₁ = x₂ = 60</span>.</p><div class="calc-final">x = (60 ; 60)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">C·x = (0,2·60 + 0,4·60 ; 0,4·60 + 0,2·60) = (36 ; 36)</div><div class="calc">x − C·x = (60 − 36 ; 60 − 36) = (24 ; 24) = d ✓</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>x = (60 ; 60). El distractor (14,4 ; 14,4) sale de calcular C·d + d como si d fuera la producción: sentido invertido.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 12 · Productividad</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Si C_A = <span class="mtx"><table><tbody><tr><td>0,5</td><td>0,2</td></tr><tr><td>0,3</td><td>0,6</td></tr></tbody></table></span> y C_B = <span class="mtx"><table><tbody><tr><td>0,9</td><td>0,4</td></tr><tr><td>0,3</td><td>0,8</td></tr></tbody></table></span> son matrices de tecnología de dos economías A y B, entonces:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> A y B son productivas</div><div class="opcion"><span class="op-letra">b)</span> A es productiva y B no lo es</div><div class="opcion"><span class="op-letra">c)</span> B es productiva y A no lo es</div><div class="opcion"><span class="op-letra">d)</span> ninguna es productiva</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Suma de columnas</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">A: 0,5 + 0,3 = 0,8 < 1 y 0,2 + 0,6 = 0,8 < 1 ⇒ A es productiva</div><div class="calc">B: 0,9 + 0,3 = 1,2 > 1 y 0,4 + 0,8 = 1,2 > 1</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Confirmar que B no es productiva</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(I − C_B) = (0,1)(0,2) − (−0,4)(−0,3) = 0,02 − 0,12 = −0,1 < 0</div><p>(I − C_B)⁻¹ no puede tener todas sus entradas no negativas ⇒ B no es productiva.</p><div class="calc-final">A es productiva y B no lo es</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>A productiva, B no. Regla práctica: si cada columna de C suma menos que 1, la economía es productiva.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 13 · Puntos esquina</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean la región R: <span class="math">x + 2y ≤ 8 ; x ≤ 4 ; x ≥ 0 ; y ≥ 0</span> y los puntos O = (0 ; 0); A = (4 ; 0); B = (4 ; 2); C = (0 ; 4) y D = (8 ; 0). Los puntos esquina de R son:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> O, A, B y C</div><div class="opcion"><span class="op-letra">b)</span> O, A y B</div><div class="opcion"><span class="op-letra">c)</span> A, B y C</div><div class="opcion"><span class="op-letra">d)</span> O, B, C y D</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Intersecar bordes</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x = 0 con y = 0: O = (0 ; 0) ✓</div><div class="calc">y = 0 con x = 4: A = (4 ; 0) ✓ (4 + 0 ≤ 8)</div><div class="calc">x = 4 con x + 2y = 8: B = (4 ; 2) ✓</div><div class="calc">x = 0 con x + 2y = 8: C = (0 ; 4) ✓</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Descartar D</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>D = (8 ; 0) cumple <span class="math">x + 2y = 8</span> pero viola <span class="math">x ≤ 4</span>: no es punto de R.</p><div class="calc-final">Puntos esquina: O, A, B y C</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>O, A, B y C. D es la intersección de <span class="math">x + 2y = 8</span> con el eje x, pero cae fuera por la restricción <span class="math">x ≤ 4</span>.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 14 · Determinantes con escalares e inversa</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Sean A y B matrices 2×2 con det(A) = 2 y det(B) = 6, y sea C = 3·A. Entonces <span class="math">det(C·B⁻¹)</span> =</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> 1</div><div class="opcion"><span class="op-letra">b)</span> 9</div><div class="opcion"><span class="op-letra">c)</span> 3</div><div class="opcion"><span class="op-letra">d)</span> 18</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">det de C = 3A (n = 2)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">det(k·A) = kⁿ·det(A) para A de n×n.</div><div class="calc">det(C) = 3²·det(A) = 9·2 = 18</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Componer</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">det(C·B⁻¹) = det(C)·1/det(B) = 18/6 = 3</div><div class="calc-final">det(C·B⁻¹) = 3</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>3. La opción a) sale de usar det(3A) = 3·det(A); la d) de olvidar dividir por det(B).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 15 · Parámetro para un máximo dado</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En la región de vértices (0 ; 0), (4 ; 0) y (0 ; 2), el valor máximo de <span class="math">f = ax + y</span> es 12 para a igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> a = 3</div><div class="opcion"><span class="op-letra">b)</span> a = 6</div><div class="opcion"><span class="op-letra">c)</span> a = −3</div><div class="opcion"><span class="op-letra">d)</span> ningún valor de a</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Evaluar f en los vértices (con a como incógnita)</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(0 ; 0) = 0&nbsp;&nbsp;&nbsp;f(4 ; 0) = 4a&nbsp;&nbsp;&nbsp;f(0 ; 2) = 2</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Plantear cada caso</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>El máximo vale 12: como 0 y 2 no pueden ser 12, debe ser <span class="math">4a = 12</span>.</p><div class="calc">4a = 12 ⇒ a = 3</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Verificar que 12 sea efectivamente el máximo</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">con a = 3: f(0;0) = 0, f(4;0) = 12, f(0;2) = 2 ⇒ máx = 12 ✓</div><div class="calc-final">a = 3</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>a = 3. El paso 3 no es decorativo: si el candidato hallado hiciera que otro vértice superara 12, habría que descartarlo (y podría no existir solución).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="1">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 16 · Mínimo en tres variables</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>El mínimo de <span class="math">f = −x + 2y − z</span> sujeta a <span class="math">x + y ≤ 4 ; z ≤ 3 ; x ≥ 0 ; y ≥ 0 ; z ≥ 0</span> es m y se alcanza en P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> m = −7 ; P = (4 ; 0 ; 3)</div><div class="opcion"><span class="op-letra">b)</span> m = −4 ; P = (4 ; 0 ; 0)</div><div class="opcion"><span class="op-letra">c)</span> m = −7 ; P = (0 ; 4 ; 3)</div><div class="opcion"><span class="op-letra">d)</span> m = 8 ; P = (0 ; 4 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Razonar por coeficientes</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>f decrece con x y con z (coeficientes negativos) y crece con y. Para minimizar: y = 0, x y z máximos.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Aplicar las restricciones</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">y = 0 ⇒ x ≤ 4 ⇒ x = 4&nbsp;&nbsp;·&nbsp;&nbsp;z ≤ 3 ⇒ z = 3</div><div class="calc">f(4 ; 0 ; 3) = −4 + 0 − 3 = −7</div><div class="calc-final">m = −7 en P = (4 ; 0 ; 3)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Confirmar con otros vértices</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(0;0;0) = 0, f(0;4;0) = 8, f(4;0;0) = −4, f(0;0;3) = −3, f(0;4;3) = 5 — todos mayores que −7 ✓</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>m = −7 en P = (4 ; 0 ; 3). La opción c) confunde los papeles de x e y (el signo de cada coeficiente decide para qué lado conviene ir).</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="2">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 17 · Lectura de tabla símplex</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>Esta es una tabla símplex de un problema estándar de maximización (variables x₁, x₂, x₃ y dos holguras):</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">5</td></tr><tr class=""><td style="">0</td><td style="">1</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">−1</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">2</td></tr><tr class="sx-bottom"><td style="">0</td><td style="">0</td><td style="">3</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">5</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 40</td></tr></tbody></table></div><p>El máximo de f es M y se alcanza en P para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> M = 40 y P = (5 ; 2)</div><div class="opcion"><span class="op-letra">b)</span> M = 40 y P = (5 ; 2 ; 0)</div><div class="opcion"><span class="op-letra">c)</span> M = 40 y P = (2 ; 5 ; 0)</div><div class="opcion"><span class="op-letra">d)</span> M = 7 y P = (5 ; 2 ; 0)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Optimalidad y valor</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Fila inferior 0, 0, 3, 1, 5 ≥ 0 ⇒ óptima; de <span class="math">f − 40</span> se lee <span class="math">M = 40</span>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Variables básicas</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">x₁ = 5 (fila 1) ; x₂ = 2 (fila 2) ; x₃ no básica ⇒ x₃ = 0</div><div class="calc-final">M = 40 en P = (5 ; 2 ; 0)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>M = 40, P = (5 ; 2 ; 0): con tres variables de decisión, el punto lleva tres coordenadas.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="3">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 18 · Problema dual</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>La tabla símplex final de un problema de máximo estándar (dos variables y dos holguras) es:</p><div class="sx-wrap"><table class="sx"><tbody><tr class=""><td style="">1</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">1</td><td style="">−1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">3</td></tr><tr class=""><td style="">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8">0</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">2</td></tr><tr class="sx-bottom"><td style="">0</td><td style="">0</td><td style="border-left:1.5px solid #94a3b8">4</td><td style="">1</td><td style="border-left:1.5px solid #94a3b8;font-weight:600">f − 22</td></tr></tbody></table></div><p>La solución del problema de <b>mínimo dual</b> asociado es «el valor mínimo es m y se alcanza en P» para:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> m = 22 ; P = (3 ; 2)</div><div class="opcion"><span class="op-letra">b)</span> m = 5 ; P = (4 ; 1)</div><div class="opcion"><span class="op-letra">c)</span> m = 22 ; P = (4 ; 1)</div><div class="opcion"><span class="op-letra">d)</span> m = 4 ; P = (1 ; 4)</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Leer el punto del dual</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">La solución del dual se lee en la fila inferior de la tabla óptima del primal, bajo las columnas de holgura.</div><div class="calc">bajo las holguras: 4 y 1 ⇒ P = (4 ; 1)</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Leer el valor</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="prop">Dualidad: mínimo del dual = máximo del primal.</div><div class="calc">m = M = 22</div><div class="calc-final">m = 22 en P = (4 ; 1)</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: c)</strong></div><p>m = 22 en P = (4 ; 1). La opción a) responde con la solución del <b>primal</b> (3 ; 2): es el distractor de siempre en este ítem.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="4">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 19 · Existencia de extremos</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En R: <span class="math">x + y ≥ 4 ; x ≤ 6 ; y ≥ 0</span>, la función <span class="math">f = 2x − y</span>:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> tiene máximo y tiene mínimo</div><div class="opcion"><span class="op-letra">b)</span> tiene máximo pero no tiene mínimo</div><div class="opcion"><span class="op-letra">c)</span> tiene mínimo pero no tiene máximo</div><div class="opcion"><span class="op-letra">d)</span> no tiene máximo ni mínimo</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Describir la región</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>y puede crecer sin límite (con x entre <span class="math">4 − y</span> y 6): región <b>no acotada hacia arriba</b>.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Mínimo: no existe</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(6 ; t) = 12 − t → −∞ cuando t → +∞ ⇒ f no está acotada inferiormente</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Máximo: sí existe</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">en R: x ≤ 6 ⇒ 2x ≤ 12, y ≥ 0 ⇒ −y ≤ 0 ⇒ f = 2x − y ≤ 12</div><p>Y la cota se alcanza: <span class="math">f(6 ; 0) = 12</span>, con (6 ; 0) ∈ R (pues <span class="math">6 + 0 ≥ 4</span>).</p><div class="calc-final">Máximo M = 12 en (6 ; 0); no tiene mínimo</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: b)</strong></div><p>Tiene máximo pero no mínimo. La justificación completa del máximo tiene dos partes: la cota (f ≤ 12 en R) y un punto de R donde se alcanza.</p></div>
+  </div>
+</div>
+<div class="ejercicio" data-ej="5">
+  <div class="ej-header">
+    <span class="ej-badge">Ítem 20 · Parámetro en el funcional</span>
+    <span class="ej-lab"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></span>
+  </div>
+  <div class="ej-enunciado"><p>En la región de vértices (0 ; 0), (0 ; 3), (4 ; 3) y (6 ; 0), el valor máximo de <span class="math">f = αx − y</span> es 18 para α igual a:</p><div class="opciones"><div class="opcion"><span class="op-letra">a)</span> α = 3</div><div class="opcion"><span class="op-letra">b)</span> α = 21/4</div><div class="opcion"><span class="op-letra">c)</span> α = −3</div><div class="opcion"><span class="op-letra">d)</span> ningún valor de α</div></div></div>
+  
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 1</span>
+    <span class="step-title">Evaluar en los vértices</span><span class="chev">▾</span></div>
+  <div class="step-body"><div class="calc">f(0 ; 0) = 0&nbsp;&nbsp;f(0 ; 3) = −3&nbsp;&nbsp;f(4 ; 3) = 4α − 3&nbsp;&nbsp;f(6 ; 0) = 6α</div></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 2</span>
+    <span class="step-title">Probar el candidato natural</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Si el máximo se da en (6 ; 0): <span class="math">6α = 18 ⇒ α = 3</span>. Chequeo de consistencia: con α = 3, <span class="math">f(4 ; 3) = 9 < 18</span> ✓ — ningún vértice supera 18.</p></div>
+</div>
+<div class="step">
+  <div class="step-header"><span class="step-num">Paso 3</span>
+    <span class="step-title">Descartar el otro caso</span><span class="chev">▾</span></div>
+  <div class="step-body"><p>Si el máximo se diera en (4 ; 3): <span class="math">4α − 3 = 18 ⇒ α = 21/4</span>, pero entonces <span class="math">f(6 ; 0) = 6·21/4 = 63/2 > 18</span>: contradicción — 18 no sería el máximo.</p><div class="calc-final">α = 3</div></div>
+</div>
+  <div class="ans-box">
+    <div class="ans-header"><span class="ans-label">✓ Ver respuesta final</span><span class="chev">▾</span></div>
+    <div class="ans-content"><div><strong>Opción correcta: a)</strong></div><p>α = 3. La opción b) es exactamente el caso descartado en el paso 3: resolver una ecuación no alcanza, hay que verificar que el valor hallado sea realmente el máximo.</p></div>
+  </div>
+</div></section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-quote">"La matemática no exige genios, exige constancia."</div>
+    <div class="footer-profs">Prof. Ariel Cardozo &nbsp;·&nbsp; Prof. Pablo Mosquera</div>
+    <div class="footer-lab">
+      <div class="lab-name"><span class="bullet"></span><span class="lab">laboratorio</span><span class="best">best</span><span class="ia">-IA</span></div>
+      <div class="lab-sub">Prof. Ariel L. Cardozo Delgado</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // Función para cambiar de pestaña
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-content').forEach(section => {
+      section.classList.toggle('active', section.dataset.tab === tabName);
+    });
+    // Scroll suave al inicio del contenido principal
+    const main = document.getElementById('main-content');
+    if (main) main.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  // Exponer para sandbox
+  window.switchTab = switchTab;
+
+  // Delegación de eventos: pestañas + acordeones
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) {
+      switchTab(btn.dataset.tab);
+      return;
+    }
+    // Acordeón de pasos
+    const stepHeader = e.target.closest('.step-header');
+    if (stepHeader) {
+      const step = stepHeader.closest('.step');
+      const opening = !step.classList.contains('open');
+      step.classList.toggle('open');
+      // Al abrir, asegurar que el título quede visible debajo de la barra sticky
+      if (opening) {
+        requestAnimationFrame(function() {
+          const rect = step.getBoundingClientRect();
+          if (rect.top < 70) step.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+      }
+      return;
+    }
+    // Acordeón de respuesta final
+    const ansHeader = e.target.closest('.ans-header');
+    if (ansHeader) {
+      const box = ansHeader.closest('.ans-box');
+      const opening = !box.classList.contains('open');
+      box.classList.toggle('open');
+      if (opening) {
+        requestAnimationFrame(function() {
+          const rect = box.getBoundingClientRect();
+          if (rect.top < 70) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+      }
+    }
+  });
+
+  // Activar primera pestaña por defecto
+  document.addEventListener('DOMContentLoaded', function() {
+    const first = document.querySelector('.tab-content');
+    if (first) first.classList.add('active');
+  });
+
+  // Activación inmediata en caso de que DOMContentLoaded ya haya pasado
+  if (document.readyState !== 'loading') {
+    const first = document.querySelector('.tab-content');
+    if (first && !first.classList.contains('active')) first.classList.add('active');
+  }
+})();
+</script>
+
+</body>
+</html>
